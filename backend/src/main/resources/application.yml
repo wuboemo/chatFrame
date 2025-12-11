@@ -1,0 +1,47 @@
+mysql_host: 10.136.238.28
+# mysql_host: localhost
+server:
+  port: 3010
+  # port: 8080
+
+spring:
+  application:
+    name: eureka-client
+
+  datasource:
+    # =============== 主数据源：appraise ===============
+    primary:
+      url: jdbc:mysql://${mysql_host}:3306/fastgpt?useUnicode=true&allowMultiQueries=true&characterEncoding=UTF-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true&zeroDateTimeBehavior=CONVERT_TO_NULL
+      username: root
+      password: 7499
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # =============== 第二个数据源：fd_forum ===============
+    forum:
+      url: jdbc:mysql://${mysql_host}:3306/fd_forum?useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2B8&rewriteBatchedStatements=true
+      username: root
+      password: 7499
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # =============== MongoDB 配置 ===============
+  data:
+    mongodb:
+      # =============== 外网服务器 ===============
+      uri: mongodb://root:7499@172.19.80.137:27017/fastgpt?authSource=admin
+      # =============== 内网服务器 ===============
+      # uri: mongodb://root:7499@10.136.245.66:27017/fastgpt?authSource=admin
+
+  # =============== 其他配置 ===============
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  jackson:
+    time-zone: GMT+8
+
+# mybatis:
+#   configuration:
+#     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

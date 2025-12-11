@@ -1,0 +1,8 @@
+com\zepdi\chatframebackend\ChatframeBackendApplication.class
+com\zepdi\chatframebackend\entity\UserConfig$ConfigData.class
+com\zepdi\chatframebackend\controller\MysqlTableController.class
+com\zepdi\chatframebackend\controller\MongoCollectionController.class
+com\zepdi\chatframebackend\dto\ApiResponse.class
+com\zepdi\chatframebackend\entity\UserConfig.class
+com\zepdi\chatframebackend\config\CorsConfig.class
+com\zepdi\chatframebackend\controller\HealthController.class
